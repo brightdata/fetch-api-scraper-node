@@ -146,7 +146,7 @@ jobs:
           set -o pipefail
           node - <<'JS' | tee -a "$GITHUB_STEP_SUMMARY"
           import assert from "node:assert/strict";
-          import { FETCH_API, fetchSnapshot, status, trigger } from "@brightdata/fetch-api-scraper-node";
+          import { FETCH_API, fetchSnapshot, status, trigger } from "@brightdata/fetch-api-scraper";
 
           const sid = await trigger(FETCH_API, [{ url: "https://example.com" }]);
           let state;
