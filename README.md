@@ -122,7 +122,7 @@ rows. This package is ESM, so use `import`, not `require`. `scrape` never reject
 for one bad URL; check `ok` before reading `page`:
 
 ```javascript
-import { scrape } from "@brightdata/fetch-api-scraper-node";
+import { scrape } from "@brightdata/fetch-api-scraper";
 
 for (const outcome of await scrape(["https://example.com", "https://example.com/this-page-does-not-exist"])) {
   if (outcome.ok) console.log(`${outcome.url}: ${outcome.page.page_title}`);
@@ -158,7 +158,7 @@ with an `error` key.
 ```javascript
 import { writeFile } from "node:fs/promises";
 
-import { markdown } from "@brightdata/fetch-api-scraper-node";
+import { markdown } from "@brightdata/fetch-api-scraper";
 
 const text = await markdown("https://docs.python.org/3/tutorial/index.html");
 await writeFile("tutorial.md", text, "utf8");
@@ -179,7 +179,7 @@ page.
 ### Get the raw HTML and the final URL
 
 ```javascript
-import { pages } from "@brightdata/fetch-api-scraper-node";
+import { pages } from "@brightdata/fetch-api-scraper";
 
 const [page] = await pages("http://example.com");
 console.log("asked for: http://example.com");
@@ -199,7 +199,7 @@ page as plain text, `page_html` the HTML.
 ### Extract JSON-LD structured data from a page
 
 ```javascript
-import { pages } from "@brightdata/fetch-api-scraper-node";
+import { pages } from "@brightdata/fetch-api-scraper";
 
 const [page] = await pages("https://en.wikipedia.org/wiki/Web_scraping");
 const found = JSON.parse(page.ld_json);
@@ -217,7 +217,7 @@ the page has some. On Wikipedia it parses to a list of objects.
 ### Fetch a page from another country
 
 ```javascript
-import { pages } from "@brightdata/fetch-api-scraper-node";
+import { pages } from "@brightdata/fetch-api-scraper";
 
 for (const country of ["US", "DE", "JP"]) {
   const [page] = await pages("https://ipinfo.io/country", { country });
@@ -240,7 +240,7 @@ is not proof of where the page was fetched from.
 ### Fetch many URLs in one job
 
 ```javascript
-import { pages } from "@brightdata/fetch-api-scraper-node";
+import { pages } from "@brightdata/fetch-api-scraper";
 
 const urls = ["https://example.com", "https://www.zillow.com/homes/Seattle,-WA_rb/"];
 for (const page of await pages(urls)) {
@@ -262,7 +262,7 @@ For a long list of URLs, do not block a process for an hour. Trigger, keep the
 snapshot id, fetch when ready. Snapshots stay downloadable for 30 days.
 
 ```javascript
-import { FETCH_API, fetchSnapshot, status, trigger } from "@brightdata/fetch-api-scraper-node";
+import { FETCH_API, fetchSnapshot, status, trigger } from "@brightdata/fetch-api-scraper";
 
 const snapshot = await trigger(FETCH_API, [{ url: "https://example.com" }]);
 console.log("snapshot:", snapshot);
